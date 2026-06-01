@@ -1,0 +1,19 @@
+{
+  "name": "escalation-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FEMS Escalation Service — auto escalation cases, non-compliance flagging, police report generation, admin alerts, history",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@fems/shared": "*",
+    "dotenv": "^16.4.7",
+    "joi": "^17.13.3",
+    "node-cron": "^3.0.3",
+    "sequelize": "^6.37.5"
+  }
+}

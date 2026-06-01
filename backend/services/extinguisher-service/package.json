@@ -1,0 +1,19 @@
+{
+  "name": "extinguisher-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FEMS Extinguisher Service — registration, status lifecycle, expiry tracking, inspection history",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "@fems/shared": "*",
+    "dotenv": "^16.4.7",
+    "joi": "^17.13.3",
+    "sequelize": "^6.37.5"
+  }
+}

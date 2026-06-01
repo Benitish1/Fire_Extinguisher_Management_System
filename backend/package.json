@@ -1,0 +1,31 @@
+{
+  "name": "fems-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fire Extinguisher Management System — backend microservices (orchestration root)",
+  "type": "commonjs",
+  "workspaces": [
+    "shared",
+    "services/*"
+  ],
+  "scripts": {
+    "setup:env": "node scripts/setup-env.mjs",
+    "db:create": "node scripts/create-databases.mjs",
+    "install:all": "npm install",
+    "seed": "npm run seed --workspace=auth-service && npm run seed --workspace=customer-service && npm run seed --workspace=extinguisher-service",
+    "dev:gateway": "npm run dev --workspace=api-gateway",
+    "dev:auth": "npm run dev --workspace=auth-service",
+    "dev:customer": "npm run dev --workspace=customer-service",
+    "dev:extinguisher": "npm run dev --workspace=extinguisher-service",
+    "dev:notification": "npm run dev --workspace=notification-service",
+    "dev:maintenance": "npm run dev --workspace=maintenance-service",
+    "dev:escalation": "npm run dev --workspace=escalation-service",
+    "dev:reporting": "npm run dev --workspace=reporting-service",
+    "dev:mux": "concurrently -n gateway,auth,customer,exting,notif,maint,escal,report -c cyan,green,yellow,magenta,blue,red,white,gray \"npm:dev:gateway\" \"npm:dev:auth\" \"npm:dev:customer\" \"npm:dev:extinguisher\" \"npm:dev:notification\" \"npm:dev:maintenance\" \"npm:dev:escalation\" \"npm:dev:reporting\"",
+    "dev": "scripts\\start-backend.bat",
+    "start": "npm run dev:mux"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
